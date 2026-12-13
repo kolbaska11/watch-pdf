@@ -1,0 +1,27 @@
+name: Build iPhone beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/iphone.yml']
+permissions:
+  contents: read
+jobs:
+  iphone:
+    if: github.repository == 'kolbaska11/watch-pdf' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile for iPhone and verify archive
+        run: bash ios/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WatchPDF-iPhone-preview
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            ios/WatchPDF-iPhone-unsigned.ipa
+            ios/SHA256-iphone.txt
