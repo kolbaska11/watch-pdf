@@ -8,9 +8,18 @@
 
 ## iPhone и Apple Watch
 
-[Открыть бесплатный конвертер в Safari](https://kolbaska11.github.io/watch-pdf/). Выберите до 10 страниц PDF и сохраните снимки в альбом, который синхронизируется с часами через [«Фото»](https://support.apple.com/guide/watch/apde3d82be52/watchos). Для мелкого текста доступно деление на две или три части с нахлёстом. Обработка идёт в браузере. Снимки могут синхронизироваться с iCloud согласно настройкам iPhone.
+**Без компьютера** откройте [бесплатный конвертер в Safari](https://kolbaska11.github.io/watch-pdf/). Для быстрого запуска выберите [«Поделиться» → «На экран Домой»](https://support.apple.com/ru-ru/guide/iphone/iphea86e5236/27/ios/27). Конвертер обрабатывает PDF в браузере.
 
-Это отдельная веб-версия для подготовки картинок. Поиск по оглавлению и сохранение позиции чтения доступны в приложении для Wear OS. Проверка на физических устройствах Apple ещё не завершена.
+**Приложение для iPhone с iOS 16+** · [Скачать IPA](https://github.com/kolbaska11/watch-pdf/releases/download/ios-1.0-beta.1/WatchPDF-iPhone-unsigned.ipa) · [Версия и контрольная сумма](https://github.com/kolbaska11/watch-pdf/releases/tag/ios-1.0-beta.1) · [Исходники на Swift](ios)
+
+IPA поставляется без подписи. Просто открыть загруженный файл в Safari для установки недостаточно.
+
+1. Для личной установки с ПК настройте [AltStore Classic и AltServer](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows). Используйте только собственный Apple Account. Не передавайте пароль разработчику.
+2. Сохраните IPA на iPhone в «Файлы». При запущенном AltServer откройте на телефоне AltStore Classic → My Apps → «+» и выберите IPA.
+3. При бесплатной подписи [профиль действует семь дней](https://developer.apple.com/help/account/basics/about-your-developer-account). Заранее обновите подпись через [Refresh All](https://faq.altstore.io/altstore-classic/your-altstore).
+4. В Watch PDF выберите документ до 25 МБ. Приложение запоминает страницу при повторном выборе этого же файла. Нажмите «Для Apple Watch», укажите до 10 страниц и сохраните снимки. Лист можно разделить на две или три части с перекрытием.
+
+В обоих вариантах добавьте снимки в альбом, который [синхронизируется с Apple Watch](https://support.apple.com/guide/watch/apde3d82be52/watchos). На часах откройте «Фото». Снимки могут синхронизироваться с iCloud согласно настройкам iPhone. В IPA нет приложения watchOS. Установка и синхронизация на реальных устройствах Apple пока не проверены.
 
 ## Что умеет читалка
 
