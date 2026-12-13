@@ -16,7 +16,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Compile for iPhone and verify archive
-        run: bash ios/build.sh
+        run: |
+          bash ios/build.sh
+          cd ios
+          shasum -a 256 -c SHA256-iphone.txt
+          unzip -p WatchPDF-iPhone-unsigned.ipa Payload/WatchPDF.app/Info.plist | plutil -lint -
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: WatchPDF-iPhone-preview
