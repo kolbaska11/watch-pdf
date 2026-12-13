@@ -24,7 +24,7 @@ struct ShareBatch: Identifiable {
 
 private let mint = Color(red: 0.66, green: 0.97, blue: 0.83)
 private let lilac = Color(red: 0.80, green: 0.72, blue: 1)
-private let background = Color(red: 0.06, green: 0.055, blue: 0.10)
+private let inkColor = Color(red: 0.06, green: 0.055, blue: 0.10)
 
 struct Home: View {
     @State private var doc: Document?
@@ -41,26 +41,26 @@ struct Home: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                LinearGradient(colors: [Color(red:0.18,green:0.13,blue:0.29), background], startPoint: .topLeading, endPoint: .bottom).ignoresSafeArea()
+                LinearGradient(colors: [Color(red:0.18,green:0.13,blue:0.29), inkColor], startPoint: .topLeading, endPoint: .bottom).ignoresSafeArea()
                 if let d = doc {
                     VStack(spacing: 14) {
                         PDFReader(document: d, current: $current).id(d.key)
                         HStack {
-                            Button { current -= 1 } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }
+                            Button { current = max(0, current - 1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }
                                 .disabled(current == 0).accessibilityLabel("Предыдущая")
                             Spacer()
                             Text("\(current + 1) / \(d.pdf.pageCount)").monospacedDigit()
                             Spacer()
-                            Button { current += 1 } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }
+                            Button { current = min(d.pdf.pageCount - 1, current + 1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }
                                 .disabled(current + 1 >= d.pdf.pageCount).accessibilityLabel("Следующая")
                         }
                         Button {
-                            first = current + 1
+                            first = min(d.pdf.pageCount, current + 1)
                             count = 1
                             showingExport = true
                         } label: {
                             Label("Для Apple Watch", systemImage: "applewatch").frame(maxWidth: .infinity)
-                        }.buttonStyle(.borderedProminent).controlSize(.large).tint(mint).foregroundColor(background)
+                        }.buttonStyle(.borderedProminent).controlSize(.large).tint(mint).foregroundColor(inkColor)
                     }.padding(.horizontal).padding(.bottom, 8)
                 } else {
                     ScrollView {
@@ -70,7 +70,7 @@ struct Home: View {
                             Text("Читайте PDF на iPhone. Подготовьте для часов только нужные страницы.").foregroundColor(.secondary)
                             Button { picker = true } label: {
                                 Label("Выбрать PDF", systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
-                            }.buttonStyle(.borderedProminent).controlSize(.large).foregroundColor(background)
+                            }.buttonStyle(.borderedProminent).controlSize(.large).foregroundColor(inkColor)
                             Text("До 25 МБ  ·  Обработка на iPhone").font(.footnote).foregroundColor(.secondary)
                             VStack(alignment: .leading, spacing: 14) {
                                 Label("Как читать на часах", systemImage: "photo.on.rectangle").font(.headline).foregroundColor(mint)
@@ -254,6 +254,7 @@ struct PDFReader: UIViewRepresentable {
     func updateUIView(_ v: PDFView, context: Context) {
         guard let p = v.document?.page(at:current), p !== v.currentPage else { return }
         v.go(to:p)
+        UserDefaults.standard.set(current,forKey:document.key)
     }
     final class Observer: NSObject {
         var page: Binding<Int>
